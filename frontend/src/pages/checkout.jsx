@@ -28,6 +28,11 @@ const Checkout = () => {
     const onSubmitHandler = async (e) => {
         e.preventDefault();
         try {
+            if (method === '') {
+                toast.error("Please select a payment method");
+                return null;
+            }
+
             let orderItems = [];
             for (const itemId in cartItems) {
                 for (const size in cartItems[itemId]) {
@@ -65,7 +70,7 @@ const Checkout = () => {
 
                 sessionStorage.setItem("stripeCheckoutKey", idempotencyKey);
 
-                const response = await axiosInstance.post(`/api/v1/user/placestripeorder`, orderData, idempotencyKey);
+                const response = await axiosInstance.post(`/api/v1/user/placestripeorder`, { ...orderData, idempotencyKey });
                 if (response.data.success) {
                     // window.location.href = response.data.session_url;
                     const { session_url } = response.data;
@@ -180,7 +185,7 @@ const Checkout = () => {
 
                             <div className="max-w-sm w-full flex flex-col justify-start items-start mt-4 gap-3">
                                 <h2 className="text-lg font-semibold mb-2">Payment Method</h2>
-                                <div className="flex justify-between items-center gap-2">
+                                <div className="flex flex-col justify-start items-start gap-2 w-full">
                                     <div onClick={() => setMethod('cod')} className='flex items-center gap-3 border p-2 px-3 cursor-pointer'>
                                         <input type="checkbox" />
                                         <p className='text-sm text-gray-500 font-medium mx-4'>CASH ON DELIVERY</p>

@@ -57,11 +57,6 @@ const Detail = () => {
                 {product.sizes.map((s, i) => (
                     <button key={i} onClick={()=>setSize(s)} className={`px-4 py-2 mx-2 ${size === s ? 'bg-[#b52330] text-white' : 'bg-[#fff8f7]'} rounded-sm hover:bg-[#b52330] hover:text-white transition-all duration-200 cursor-pointer`}>{s}</button>
                 ))}
-                {/* <div className='flex flex-wrap gap-2 my-4'>
-                  <button onClick={()=>setSize('Half')} className={`px-4 py-2 ${size === 'Half' ? 'bg-[#b52330] text-white' : 'bg-[#fff8f7]'} rounded-sm hover:bg-[#b52330] hover:text-white transition-all duration-200 cursor-pointer`}>Half</button>
-                  <button onClick={()=>setSize('Full')} className={`px-4 py-2 ${size === 'Full' ? 'bg-[#b52330] text-white' : 'bg-[#fff8f7]'} rounded-sm hover:bg-[#b52330] hover:text-white transition-all duration-200 cursor-pointer`}>Full</button>
-                  <button onClick={()=>setSize('Double')} className={`px-4 py-2 ${size === 'Double' ? 'bg-[#b52330] text-white' : 'bg-[#fff8f7]'} rounded-sm hover:bg-[#b52330] hover:text-white transition-all duration-200 cursor-pointer`}>Double</button>
-                </div> */}
               </div>
 
               <button onClick={()=>addToCart(product._id, size)} className='w-full px-4 py-2 text-white text-lg font-medium text-center cursor-pointer bg-[#b52330] hover:bg-[#e40618] transition-all duration-200'>Add to Cart</button>

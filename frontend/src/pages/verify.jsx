@@ -25,10 +25,12 @@ const Verify = () => {
 
       if (canceled === "true") {
         navigate("/cart");
+        window.location.reload();
         return;
       }
       if (!orderId) {
         navigate("/cart");
+        window.location.reload();
         return;
       }
 
@@ -40,6 +42,7 @@ const Verify = () => {
       } else {
         toast.error(response.data.message || "Unable to verify payment");
         navigate('/cart');
+        window.location.reload();
       }
 
     } catch (error) {
