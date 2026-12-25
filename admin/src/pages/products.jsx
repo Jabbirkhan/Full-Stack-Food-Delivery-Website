@@ -46,6 +46,7 @@ const Products = () => {
       if (response.data.success) {
         setProducts(response.data.products);
         setTotalProducts(response.data.totalProducts);
+        setAllProducts(response.data.newProducts);
         setTotalPages(response.data.totalPages);
         setPage(response.data.currentPage);
       }
@@ -65,7 +66,7 @@ const Products = () => {
       );
       if (response.data.success) {
         fetchProducts(page);
-        toast.success(response.data.message);
+        toast.success(response.data.message || "Product availability updated successfully");
       }
     } catch (error) {
       toast.error(error.response?.data?.message);

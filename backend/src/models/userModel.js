@@ -10,6 +10,7 @@ const userSchema = new mongoose.Schema({
         default: null,
         sparse: true, // Allow multiple null values
         unique: true,
+        lowercase: true,
         index: true
     },
     password:{

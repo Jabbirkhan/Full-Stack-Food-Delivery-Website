@@ -11,7 +11,6 @@ const ContextProvider = (props) => {
     const navigate = useNavigate();
     const currency = '$';
     const deliveryFee = 10;
-    const serviceCharge = 5;
 
     const [authState, setAuthState] = useState('checking');
     const [userProfile, setUserProfile] = useState({});
@@ -19,6 +18,7 @@ const ContextProvider = (props) => {
     const [cartData, setCartData] = useState([]);
     const [products, setProducts] = useState([]);
     const [orders, setOrders] = useState([]);
+    const [productLoading, setProductLoading] = useState(false);
 
     const verifyUser = async () => {
         try {
@@ -57,12 +57,15 @@ const ContextProvider = (props) => {
 
     const fetchProducts = async () => {
         try {
+            setProductLoading(true);
             const response = await axiosInstance.get('/api/v1/user/allproducts');
             if (response.data.success) {
                 setProducts(response.data.newProducts);
             }
         } catch (error) {
             toast.error(error.response?.data?.message);
+        } finally {
+            setProductLoading(false);
         }
     };
 
@@ -122,17 +125,35 @@ const ContextProvider = (props) => {
         return totalCount;
     }
 
+    // const getCartAmount = () => {
+    //     let totalAmount = 0;
+    //     for (const itemId in cartItems) {
+    //         for (const size in cartItems[itemId]) {
+    //             const product = products.find((product) => product._id === itemId);
+    //             const price = size === 'Half' ? product.price[0] : size === 'Full' ? product.price[1] : product.price[0];
+    //             totalAmount += price * cartItems[itemId][size]
+    //         }
+    //     }
+    //     return totalAmount;
+    // }
+
     const getCartAmount = () => {
         let totalAmount = 0;
+
         for (const itemId in cartItems) {
+            const item = products.find((product) => product._id === itemId);
+
+            if (!item) continue; // Skip if the product is not found in the products array
+
             for (const size in cartItems[itemId]) {
-                const product = products.find((product) => product._id === itemId);
-                const price = size === 'Half' ? product.price[0] : size === 'Full' ? product.price[1] : product.price[0];
-                totalAmount += price * cartItems[itemId][size]
+                if (cartItems[itemId][size] > 0) {
+                    totalAmount += item.price * cartItems[itemId][size];
+                }
             }
         }
+
         return totalAmount;
-    }
+    };
 
     const updateQuantity = async (itemId, size, quantity) => {
         const cartData = structuredClone(cartItems);
@@ -188,16 +209,15 @@ const ContextProvider = (props) => {
     }
 
     const value = useMemo(() => ({
-        navigate, backendUrl, currency, deliveryFee, serviceCharge, products, setProducts,
+        navigate, backendUrl, currency, deliveryFee, products, setProducts,
         authState, setAuthState,
         cartItems, setCartItems,
-        cartData, setCartData,
         orders, setOrders,
-        userProfile, fetchUserProfile,
+        userProfile, fetchUserProfile, productLoading,
         getCartCount, getCartAmount, updateQuantity, addToCart, getUserOrders, getUserCart,
     }), [
-        authState, userProfile, products, cartItems, cartData, orders, getCartCount, getCartAmount,
-        updateQuantity, addToCart
+        authState, userProfile, products, cartItems, orders, getCartCount, getCartAmount,
+        updateQuantity, addToCart, productLoading,
     ]);
 
     return (

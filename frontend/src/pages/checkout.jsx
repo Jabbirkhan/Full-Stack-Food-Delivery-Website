@@ -7,7 +7,21 @@ import axiosInstance from '../utils/axiosInstance.js';
 
 const Checkout = () => {
 
-    const { products, currency, getCartAmount, deliveryFee, serviceCharge, cartData, cartItems, authState, navigate, setOrders } = useContext(Context);
+    const { products, currency, getCartAmount, deliveryFee, cartItems, authState, navigate, setOrders } = useContext(Context);
+
+    const cartData = [];
+
+    for (const itemId in cartItems) {
+        for (const size in cartItems[itemId]) {
+            if (cartItems[itemId][size] > 0) {
+                cartData.push({
+                    _id: itemId,
+                    size,
+                    quantity: cartItems[itemId][size],
+                });
+            }
+        }
+    }
 
     const [loader, setLoader] = useState(false);
 
@@ -47,7 +61,7 @@ const Checkout = () => {
 
             const orderData = {
                 items: orderItems,
-                amount: getCartAmount() + deliveryFee + serviceCharge,
+                amount: getCartAmount() + deliveryFee,
                 paymentMethod: method,
                 address: formData,
             }
@@ -57,7 +71,7 @@ const Checkout = () => {
 
                 const response = await axiosInstance.post(`/api/v1/user/placeorder`, orderData);
                 if (response.data.success) {
-                    toast.success(response.data.message);
+                    toast.success(response.data.message || "Order placed successfully");
                     setTimeout(() => {
                         navigate('/order');
                     }, 1000);
@@ -73,6 +87,7 @@ const Checkout = () => {
                 const response = await axiosInstance.post(`/api/v1/user/placestripeorder`, { ...orderData, idempotencyKey });
                 if (response.data.success) {
                     // window.location.href = response.data.session_url;
+                    toast.success(response.data.message || "Order placed successfully. Redirecting to payment page...");
                     const { session_url } = response.data;
                     window.location.replace(session_url);
                     sessionStorage.removeItem("stripeCheckoutKey");
@@ -99,6 +114,10 @@ const Checkout = () => {
 
     if (loader) {
         return <Loader />
+    }
+
+    const scrollToTop = () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     return (
@@ -163,14 +182,6 @@ const Checkout = () => {
                                 </h3>
                             </div>
 
-                            <div className='flex justify-between items-center'>
-                                <p className='text-gray-500'>Service Charges</p>
-                                <h3 className='text-lg font-medium'>
-                                    {currency}
-                                    {serviceCharge}.00
-                                </h3>
-                            </div>
-
                             <hr />
 
                             <div className='flex justify-between items-center'>
@@ -179,7 +190,7 @@ const Checkout = () => {
                                     {currency}
                                     {getCartAmount() === 0
                                         ? 0
-                                        : getCartAmount() + deliveryFee + serviceCharge}.00
+                                        : getCartAmount() + deliveryFee}.00
                                 </h3>
                             </div>
 
@@ -197,7 +208,7 @@ const Checkout = () => {
                                 </div>
                             </div>
 
-                            <button type='submit' form='checkout-form' className='w-full px-4 py-3 bg-[#b52330] text-white text-lg hover:bg-[#e40618] transition-all duration-200 cursor-pointer rounded-md'>
+                            <button type='submit' onClick={()=>scrollToTop()} form='checkout-form' className='w-full px-4 py-3 bg-[#b52330] text-white text-lg hover:bg-[#e40618] transition-all duration-200 cursor-pointer rounded-md'>
                                 Place Order
                             </button>
 

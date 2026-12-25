@@ -77,8 +77,8 @@ const adminLogin = async (req, res) => {
 
     const options = {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production", // Set secure flag in production
-      sameSite: "strict", // Prevent CSRF attacks
+      secure: true,
+      sameSite: "none", // Prevent CSRF attacks
       maxAge: 24 * 60 * 60 * 1000, // 1 day
     };
 
@@ -105,8 +105,8 @@ const logoutAdmin = (req, res) => {
   try {
     res.clearCookie("foodDeliveryAdminToken", {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
+      secure: true,
+      sameSite: "none",
     });
     return res
       .status(200)

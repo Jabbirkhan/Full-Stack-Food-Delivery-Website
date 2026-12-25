@@ -17,13 +17,22 @@ const Order = () => {
   },[]);
 
   if (orders.length === 0) {
-    return <div className='flex flex-col justify-center items-center w-full h-screen bg-[#fff8f7]'>
-      <h2 className='text-2xl font-semibold text-[#b52330] mb-2'>No orders found</h2>
-      <div className='flex flex-col gap-2'>
-        <p className='text-gray-600 mb-1'>You haven't placed any orders yet</p>
-        <Link to='/products' className='px-4 py-2 bg-[#b52330] text-white hover:bg-[#e40618] transition-all duration-200 rounded-sm cursor-pointer text-center'>Add Product</Link>
+    return (
+      <div className='w-full min-h-screen flex justify-center items-center bg-blue-50 px-4'>
+        <div className='flex flex-col bg-white p-8 rounded-xl shadow-md border border-slate-200'>
+          <h2 className='mb-5 text-slate-800 text-center font-semibold'>
+            No orders exist yet
+          </h2>
+
+          <Link
+            to='/products'
+            className='px-4 py-2 bg-blue-500 text-white text-center rounded-md hover:bg-blue-600 transition-all duration-200'
+          >
+            View Products
+          </Link>
+        </div>
       </div>
-    </div>
+    );
   }
 
   return (

@@ -5,6 +5,8 @@ import { User } from "./../models/userModel.js";
 import oAuthHandler from "./../utils/oauthHandler.js";
 import transporter from "../config/nodemailer.js";
 
+const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173"; // Default frontend URL
+
 const createToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: "1d" });
 };
@@ -79,9 +81,8 @@ const userLogin = async (req, res) => {
 
     const options = {
       httpOnly: true,
-      secure: false,
-      // secure: process.env.NODE_ENV === "production", // Set secure flag in production
-      sameSite: "lax", // Prevent CSRF attacks
+      secure: true,
+      sameSite: "none",
       maxAge: 24 * 60 * 60 * 1000, // 1 day
     };
 
@@ -97,7 +98,7 @@ const handleGoogleCallback = async (req, res) => {
   const profile = req.user; // passpost.authenticate(it is a middleware) attaches profile to req.user
   try {
     if (!profile) {
-      return res.redirect(`http://localhost:5173/login`);
+      return res.redirect(`${frontendUrl}/login`);
     }
     const name = profile.displayName;
     const email = profile.emails[0].value;
@@ -119,15 +120,14 @@ const handleGoogleCallback = async (req, res) => {
 
     const options = {
       httpOnly: true,
-      secure: false, 
-      // secure: process.env.NODE_ENV === "production", // Set secure flag in production
-      sameSite: "lax", // Allow sending cookies in cross-origin requests (for OAuth callback)
+      secure: true, 
+      sameSite: "none",
       maxAge: 24 * 60 * 60 * 1000, // 1 day
     };
 
     res.cookie("foodDeliveryUserToken", foodDeliveryUserToken, options);
 
-    return res.redirect(`http://localhost:5173/`);
+    return res.redirect(`${frontendUrl}/`);
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }
@@ -137,7 +137,7 @@ const handleGithubCallback = async (req, res) => {
   const profile = req.user;
   try {
     if (!profile) {
-      return res.redirect(`http://localhost:5173/login`);
+      return res.redirect(`${frontendUrl}/login`);
     }
 
     const name = profile.username;
@@ -160,15 +160,14 @@ const handleGithubCallback = async (req, res) => {
 
     const options = {
       httpOnly: true,
-      secure: false,
-      // secure: process.env.NODE_ENV === "production", // Set secure flag in production
-      sameSite: "lax", // Set sameSite to 'lax' for GitHub to allow redirection back to the app after authentication
+      secure: true,
+      sameSite: "none",
       maxAge: 24 * 60 * 60 * 1000, // 1 day
     };
 
     res.cookie("foodDeliveryUserToken", foodDeliveryUserToken, options);
 
-    return res.redirect(`http://localhost:5173`);
+    return res.redirect(`${frontendUrl}/`);
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }
@@ -199,9 +198,8 @@ const userLogout = async (req,res) => {
   try {
     res.clearCookie("foodDeliveryUserToken",{
       httpOnly: true,
-      secure: false,
-      // secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
+      secure: true,
+      sameSite: "none",
     });
     return res.status(200).json({success:true, message:"Logout successful"});
   } catch (error) {
