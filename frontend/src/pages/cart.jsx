@@ -97,7 +97,7 @@ const Cart = () => {
 
           <div className='flex flex-col gap-4'>
             {cartData.map((item, index) => {
-              // const productData = products.find((product) => product._id === item._id);
+              const productData = products.find((product) => product._id === item._id);
 
               // if (!productData) {
               //   return navigate("/products");
@@ -112,8 +112,8 @@ const Cart = () => {
                   {/* Image */}
                   <div className='sm:col-span-1'>
                     <img
-                      src={item?.image}
-                      alt={item?.name}
+                      src={productData?.image}
+                      alt={productData?.name}
                       className='w-full h-55 sm:h-full object-cover rounded-md'
                     />
                   </div>
@@ -123,12 +123,12 @@ const Cart = () => {
 
                     <div>
                       <div className='flex justify-between items-start mb-2'>
-                        <h1 className='text-lg sm:text-xl font-semibold'>{item?.name}</h1>
+                        <h1 className='text-lg sm:text-xl font-semibold'>{productData?.name}</h1>
                         <FaTrash onClick={() => updateQuantity(item._id, item.size, 0)} className='cursor-pointer hover:text-[#b52339] transition-all duration-200' />
                       </div>
 
                       <p className='text-gray-600 mb-3 line-clamp-2'>
-                        {item?.description}
+                        {productData?.description}
                       </p>
 
                       <span className='inline-block px-4 py-2 bg-[#fff8f7] rounded-md text-sm font-medium'>
@@ -139,7 +139,7 @@ const Cart = () => {
                     {/* Price + Quantity */}
                     <div className='flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mt-4'>
 
-                      <p className='text-2xl font-bold text-[#b52330]'>{currency}{item.size === 'Half' ? item.price[0] : item.size === 'Full' ? item.price[1] : item.price[0]}.00</p>
+                      <p className='text-2xl font-bold text-[#b52330]'>{currency}{item.size === 'Half' ? productData.price[0] : item.size === 'Full' ? productData.price[1] : productData.price[0]}.00</p>
                       <div className='flex items-center gap-2 p-2 rounded-lg bg-[#fff8f7] w-fit'>
                         <button onClick={() => updateQuantity(item._id, item.size, item.quantity - 1)} className='w-8 h-8 pb-1 rounded-full bg-white text-xl cursor-pointer'>-</button>
                         <input type='number' value={item.quantity} min={1} onChange={(e) => updateQuantity(item._id, item.size, Number(e.target.value))} className='w-12 text-center outline-none bg-transparent no-spinner' />

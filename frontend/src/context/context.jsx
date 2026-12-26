@@ -15,7 +15,6 @@ const ContextProvider = (props) => {
     const [authState, setAuthState] = useState('checking');
     const [userProfile, setUserProfile] = useState({});
     const [cartItems, setCartItems] = useState({});
-    const [cartData, setCartData] = useState([]);
     const [products, setProducts] = useState([]);
     const [orders, setOrders] = useState([]);
     const [productLoading, setProductLoading] = useState(false);
