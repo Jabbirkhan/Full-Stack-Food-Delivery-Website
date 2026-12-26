@@ -23,7 +23,6 @@ const VerifyEmail = lazy(() => import('./pages/verifyEmail'));
 const PrivacyPolicy = lazy(() => import('./pages/privacyPolicy'));
 const TermsOfService = lazy(() => import('./pages/termsOfService'));
 const NotFound = lazy(() => import('./pages/notFound'));
-import PaymentSuccess from './pages/PaymentSuccess';
 const PaymentSuccess = lazy(() => import('./pages/PaymentSuccess'));
 const PaymentFailed = lazy(() => import('./pages/PaymentFailed'));
 
