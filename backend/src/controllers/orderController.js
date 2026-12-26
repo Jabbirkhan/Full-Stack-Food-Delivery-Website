@@ -83,6 +83,7 @@ const placeOrder = async (req, res) => {
         productId: product._id,
         name: product.name,
         size: item.size,
+        image: product.image || "",
         quantity,
         price,
       });
@@ -263,6 +264,7 @@ const placeStripeOrder = async (req, res) => {
         productId: product._id,
         name: product.name,
         size: item.size,
+        image: product.image || "",
         quantity,
         price,
       });
