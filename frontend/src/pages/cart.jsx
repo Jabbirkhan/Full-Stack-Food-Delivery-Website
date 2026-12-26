@@ -65,7 +65,7 @@ const Cart = () => {
           </h2>
           <Link
             to='/products'
-            className='px-4 py-2 bg-blue-500 text-white text-center rounded-md hover:bg-blue-600 transition-all duration-200'
+            className='px-4 py-2 bg-[#b52330] text-white text-center rounded-md hover:bg-blue-600 transition-all duration-200'
           >
             View Products
           </Link>

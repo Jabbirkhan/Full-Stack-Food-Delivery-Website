@@ -146,7 +146,8 @@ const ContextProvider = (props) => {
 
             for (const size in cartItems[itemId]) {
                 if (cartItems[itemId][size] > 0) {
-                    totalAmount += item.price * cartItems[itemId][size];
+                    const price = size === 'Half' ? item.price[0] : size === 'Full' ? item.price[1] : item.price[0];
+                    totalAmount += price * cartItems[itemId][size];
                 }
             }
         }
