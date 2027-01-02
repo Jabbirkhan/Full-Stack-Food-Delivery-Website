@@ -2,7 +2,8 @@ import validator from "validator";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
 import { Admin } from "./../models/adminModel.js";
-import transporter from "../config/nodemailer.js";
+// import transporter from "../config/nodemailer.js";
+import sendEmail from "../utils/sendEmail.js";
 
 const createToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: "1d" });
@@ -131,14 +132,21 @@ const sendResetPasswordOtp = async (req, res) => {
     admin.resetOtpExpiresAt = Date.now() + 5 * 60 * 1000; // 5 minutes
     await admin.save();
 
-    const emailOption = {
-      from: process.env.SENDER_EMAIL,
-      to: admin.email,
-      subject: "Reset password OTP from LMS",
-      text: `Your OTP for reset password is this ${otp}`,
-    };
+    // const emailOption = {
+    //   from: process.env.SENDER_EMAIL,
+    //   to: admin.email,
+    //   subject: "Reset password OTP from LMS",
+    //   text: `Your OTP for reset password is this ${otp}`,
+    // };
 
-    await transporter.sendMail(emailOption);
+    // await transporter.sendMail(emailOption);
+
+    // Send OTP through Brevo API
+    await sendEmail({
+        to: admin.email,
+        subject: "Reset password OTP from Food Delivery Website",
+        text: `Your OTP for reset password is ${otp}. This OTP expires in 5 minutes.`,
+    });
 
     return res.status(200).json({ success: true, message: "OTP sent successfully" });
   } catch (error) {
